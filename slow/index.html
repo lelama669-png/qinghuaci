@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e3546">
+<meta name="description" content="一支笔，一尾锦鲤，沿着青花瓷上的山水走进江南。跳舞的线非官方饭制关卡《青花瓷 · 釉下江南》降速版。线速降低 30%，音乐和转弯节奏保持原速。">
+<title>青花瓷 · 釉下江南（降速版）｜ 跳舞的线饭制关卡</title>
+<link rel="icon" href="../stamp.svg">
+<link rel="preload" as="image" href="../umbrella.jpg">
+<link rel="stylesheet" href="../page.css">
+<script defer src="pack.js"></script>
+<script defer src="page.js"></script>
+<style>
+header .pace{display:inline-block;padding:.24em .38em .26em .51em;line-height:1.15;letter-spacing:.13em;font-size:.9em;color:#853e2e;border:1px solid currentColor;border-radius:3px}
+@media(max-width:500px){header .kind{display:none}}
+</style>
+</head>
+<body data-scene="home">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="i-logo" viewBox="0 0 52 32"><path d="M2 26 14 14l8 8L40 4l9 9" stroke-width="5"/><path d="m2 26 3 3m41-13 3-3" stroke-width="5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.6v16.8L20 12z" fill="currentColor" stroke-linejoin="round"/></symbol>
+ <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></symbol>
+ <symbol id="i-sections" viewBox="0 0 24 24"><path d="M5 6.2V5a2 2 0 0 0-4 0v12.7a2 2 0 0 0 4 0V6.2Zm14 0V5a2 2 0 0 1 4 0v12.7a2 2 0 0 1-4 0V6.2ZM5 6h14M5 17h14M9 10h6m-6 3h3"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 5 2.37q-2 1.41-2 2.5m0 3h.01" stroke-linecap="round" stroke-width="2"/></symbol>
+ <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M9 20H3v-6m18 0v6h-6"/></symbol>
+ <symbol id="i-small" viewBox="0 0 24 24"><path d="M9 4v6H3m18 0h-6V4M3 14h6v6m6 0v-6h6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M5 4q5-4 13 0M6 20q7 4 13 0M5 1v3h3M19 23v-3h-3"/></symbol>
+</defs></svg>
+<main id="stage">
+ <canvas id="canvas" tabindex="-1" aria-label="青花瓷关卡。点按或用空格、Z、X 转向。" width="1280" height="720"></canvas>
+ <section id="cover" aria-label="青花瓷首页">
+   <div class="art"></div><div class="haze"></div>
+   <header><svg viewBox="0 0 52 32"><use href="#i-logo"/></svg><b>跳舞的线</b><i></i><span class="kind">饭制关卡</span><span class="pace">降速版</span></header>
+   <div class="headline">
+     <div class="cap"><i></i>釉下江南<i></i></div>
+     <div class="wordmark"><h1>青花瓷</h1><strong>周杰伦</strong></div>
+     <div class="menu">
+       <button id="go" class="primary" disabled><span class="level" id="fill"></span><svg><use href="#i-play"/></svg><span id="goLabel">正在研墨</span></button>
+       <div class="pair"><button id="watch" disabled><svg><use href="#i-watch"/></svg>自动观赏</button><i></i><button id="practice"><svg><use href="#i-sections"/></svg>章节练习</button></div>
+       <p id="progress" aria-live="polite">正在准备关卡</p>
+     </div>
+   </div>
+   <p class="signature">周杰伦《青花瓷》<span>·</span> 词 / 方文山<span>·</span> 曲 / 周杰伦</p>
+ </section>
+ <nav id="actions" aria-label="显示与声音">
+   <button class="round" id="help" aria-label="玩法说明" title="玩法说明"><svg><use href="#i-help"/></svg></button>
+   <button class="round" id="sound" aria-label="静音" title="静音"><svg><use href="#i-audio"/></svg></button>
+   <button class="round" id="wide" aria-label="全屏" title="全屏" hidden><svg><use href="#i-screen"/></svg></button>
+ </nav>
+ <div id="hud" hidden>
+  <div class="rule"><i id="line"></i></div>
+  <div id="tally"><span id="part"></span><span id="position"></span><div id="petals"></div></div>
+  <div id="transport"><button class="round" id="pause" aria-label="暂停" title="暂停"><svg><use href="#i-stop"/></svg></button></div>
+  <div id="count" hidden></div>
+  <div id="skip" hidden>轻触跳过入画</div>
+ </div>
+ <section id="overlay" hidden>
+  <div id="paper" role="dialog" aria-modal="true" aria-labelledby="subject">
+   <button class="round" id="back" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+   <h2 id="subject"></h2>
+   <div id="details"></div>
+  </div>
+ </section>
+ <div id="rotate" hidden><svg><use href="#i-rotate"/></svg>请横屏游玩</div>
+</main>
+<noscript>请启用 JavaScript 后打开关卡。</noscript>
+</body>
+</html>

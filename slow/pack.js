@@ -1,0 +1,1 @@
+window.kilnPack={"loader":"../kiln.loader.js","raw":10460424,"chunks":[["clay-00-7fa4af8b59.bin",4194304,"7fa4af8b593359dc272250a936f112f11b2f8abeaade2846d967b0b63f41aaf4"],["clay-01-0ce239112d.bin",3476055,"0ce239112d18b7d7dd92594617e3d04a9c9b2baa1cc6e3ebd01b9c8dce35c93c"]],"data":"clay-00-7fa4af8b59.bin","framework":"kiln.framework.js.unityweb","code":"kiln.wasm.unityweb"};
